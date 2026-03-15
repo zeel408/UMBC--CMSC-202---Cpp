@@ -1,0 +1,16 @@
+#include "Plank.h"
+#include <cstdlib>
+#include <ctime>
+
+Plank::Plank(int damage) : Weapon(damage) {}
+
+int Plank::SpecialAttack() {
+    int damage1 = (rand() % GetDamage()) + 1;
+    int damage2 = (rand() % GetDamage()) + 1;
+    return damage1 + damage2;
+}
+
+
+std::string Plank::GetName() {
+    return "Plank";
+}

@@ -1,0 +1,39 @@
+#include "Enemy.h"
+#include <iostream>
+
+Enemy::Enemy(std::string name, int health, int damage, std::string desc) 
+    : m_name(name), m_health(health), m_damage(damage), m_desc(desc) {}
+
+Enemy::~Enemy() {}
+
+int Enemy::Attack() {
+
+    return m_damage;
+}
+
+int Enemy::GetHealth() {
+    return m_health;
+}
+
+void Enemy::SetHealth(int health) {
+    m_health = health;
+}
+
+int Enemy::GetDamage() {
+    return m_damage;
+}
+
+string Enemy::GetDesc() {
+    return m_desc;
+}
+
+string Enemy::GetName() {
+    return m_name;
+}
+
+ostream& operator<<(std::ostream& os, Enemy& enemy) {
+  os << enemy.GetName() << ": Health: " << enemy.GetHealth() << ", Damage: " << enemy.GetDamage();
+  return os;
+}
+
+

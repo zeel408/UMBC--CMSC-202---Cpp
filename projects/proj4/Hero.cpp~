@@ -1,0 +1,73 @@
+#include "Hero.h"
+#include <cstdlib>
+
+Hero::Hero(string name, int health)
+    : m_name(name), m_health(health), m_experience(0) {
+    RandomWeapon();
+}
+
+Hero::~Hero() {
+    delete m_weapon;
+}
+
+int Hero::Attack() {
+    return m_weapon->Attack();
+}
+
+string Hero::GetName() {
+    return m_name;
+}
+
+void Hero::SetName(string name) {
+    m_name = name;
+}
+
+int Hero::GetHealth() {
+    return m_health;
+}
+
+void Hero::SetHealth(int health) {
+    m_health = health;
+}
+
+int Hero::GetExperience() {
+    return m_experience;
+}
+
+void Hero::SetExperience(int experience) {
+    m_experience = experience;
+}
+
+void Hero::RandomWeapon() {
+    int random = rand() % 3;
+    cout << "random: " << random << endl;
+    switch (random) {
+        case 0:
+            m_weapon = new Plank(WEAPON_BASE);
+            break;
+        case 1:
+            m_weapon = new Shotgun(WEAPON_BASE);
+            break;
+        case 2:
+            m_weapon = new Chainsaw(WEAPON_BASE);
+            break;
+    }
+}
+
+void Hero::ImproveWeapon(int experience) {
+    m_weapon->ImproveWeapon(experience / 3);
+    m_experience -= experience;
+}
+
+int Hero::SpecialAttack() {
+    return m_weapon->SpecialAttack();
+}
+
+string Hero::GetWeaponName() {
+    return m_weapon->GetName();
+}
+
+ostream& operator<<(ostream& os, Hero& hero) {
+    os << "Hero: " << hero.GetName() << ", Health: " << hero.GetHealth();
+    return os;
+}

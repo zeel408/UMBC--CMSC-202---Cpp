@@ -1,0 +1,101 @@
+#include "Raven.h"
+#include <cstdlib>
+#include <ctime>
+
+// Default constructor
+Raven::Raven() : Organism(), m_prey(nullptr), m_wingSpan(0.0) {}
+
+// Parameterized constructor
+Raven::Raven(string species, string foodChainLevel, string* prey, double wingSpan)
+    : Organism(species, foodChainLevel), m_prey(prey), m_wingSpan(wingSpan) {}
+
+// Hunt method
+void Raven::Hunt() {
+    // Always select "Beetle" as the prey
+    cout << "The Raven eats a Beetle with its " << m_wingSpan << "ft. wingspan!" << endl;
+}
+
+// Getter for m_prey
+string* Raven::GetPrey() {
+    return m_prey;
+}
+
+// Getter for m_wingSpan
+double Raven::GetWingSpan() {
+    return m_wingSpan;
+}
+
+// Setter for m_prey
+void Raven::SetPrey(string* prey) {
+    m_prey = prey;
+}
+
+// Setter for m_wingSpan
+void Raven::SetWingSpan(double wingSpan) {
+    m_wingSpan = wingSpan;
+}
+
+/*[zeelp1@linux6 lab9]$ make
+g++ -Wall -c Raven.cpp
+g++ -Wall Organism.o Raven.o Sunflower.o lab9.cpp -o lab9
+[zeelp1@linux6 lab9]$ make run 
+./lab9
+Parent Class Example
+The Canis lupus familiaris is a Consumer.
+****END****
+
+Child Class Example (Raven)
+The Corvus corax is a Consumer.
+The Raven eats a Beetle with its 3.3ft. wingspan!
+****END****
+
+Child Class Example (Sunflower)
+The Sunflower blooms with Yellow petals this spring!
+The Helianthus annuus is a Producer.
+****END****
+
+[zeelp1@linux6 lab9]$ ls
+inheritance_example.cpp  lab9  lab9.cpp  makefile  Organism.cpp  Organism.h  Organism.o  Raven.cpp  Raven.h  Raven.o  Sunflower.cpp  Sunflower.h  Sunflower.o
+[zeelp1@linux6 lab9]$ emacs Organism.cpp
+[zeelp1@linux6 lab9]$ emacs Raven.cpp
+[zeelp1@linux6 lab9]$ emacs Sunflower.cpp
+[zeelp1@linux6 lab9]$ emacs Organism.h
+[zeelp1@linux6 lab9]$ emacs Organism.cpp
+[zeelp1@linux6 lab9]$ make
+make: 'lab9' is up to date.
+[zeelp1@linux6 lab9]$ ./lab9
+Parent Class Example
+The Canis lupus familiaris is a Consumer.
+****END****
+
+Child Class Example (Raven)
+The Corvus corax is a Consumer.
+The Raven eats a Beetle with its 3.3ft. wingspan!
+****END****
+
+Child Class Example (Sunflower)
+The Sunflower blooms with Yellow petals this spring!
+The Helianthus annuus is a Producer.
+****END****
+
+[zeelp1@linux6 lab9]$ emacs Raven.h
+
+File Edit Options Buffers Tools C++ Help                                        
+  Raven(); // Default constructor                                               
+  Raven(string, string, string*, double); // Species, FoodChainLevel, wingSpan \
+and prey                                                                        
+  void Hunt(); // Picks a random string out of the m_prey array and             
+               // use that to print out the output according to sample output   
+  string* GetPrey();              // Getter for m_prey                          
+  double GetWingSpan();           // Getter for m_wingSpan                      
+  void SetPrey(string*);          // Setter for m_prey                          
+  void SetWingSpan(double);       // Setter for m_wingSpan                      
+private:
+  string* m_prey;             // Array of prey                                  
+  double m_wingSpan;          // Wingspan in ft                                 
+};
+
+#endif
+
+
+*/

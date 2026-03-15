@@ -1,0 +1,16 @@
+#include "Chainsaw.h"
+#include <cstdlib>
+#include <ctime>
+
+Chainsaw::Chainsaw(int damage) : Weapon(damage) {}
+
+int Chainsaw::SpecialAttack() {
+    int minDamage = GetDamage() / 2;
+    int maxDamage = GetDamage() * 2.5;
+    return (rand() % (int(maxDamage - minDamage + 1))) + minDamage;
+}
+
+
+std::string Chainsaw::GetName() {
+    return "chainsaw";
+}

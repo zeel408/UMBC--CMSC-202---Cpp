@@ -1,0 +1,88 @@
+#include "Sunflower.h"
+
+// Default constructor
+Sunflower::Sunflower() : Organism(), m_petalColor("") {}
+
+// Parameterized constructor
+Sunflower::Sunflower(string species, string foodChainLevel, string petalColor)
+    : Organism(species, foodChainLevel), m_petalColor(petalColor) {}
+
+// Description method
+void Sunflower::Description() {
+    cout << "The Sunflower blooms with " << m_petalColor << " petals this spring!" << endl;
+}
+
+// Getter for m_petalColor
+string Sunflower::GetPetalColor() {
+    return m_petalColor;
+}
+
+// Setter for m_petalColor
+void Sunflower::SetPetalColor(string petalColor) {
+    m_petalColor = petalColor;
+}
+
+/*[zeelp1@linux6 lab9]$ make
+g++ -Wall -c Raven.cpp
+g++ -Wall Organism.o Raven.o Sunflower.o lab9.cpp -o lab9
+[zeelp1@linux6 lab9]$ make run 
+./lab9
+Parent Class Example
+The Canis lupus familiaris is a Consumer.
+****END****
+
+Child Class Example (Raven)
+The Corvus corax is a Consumer.
+The Raven eats a Beetle with its 3.3ft. wingspan!
+****END****
+
+Child Class Example (Sunflower)
+The Sunflower blooms with Yellow petals this spring!
+The Helianthus annuus is a Producer.
+****END****
+
+[zeelp1@linux6 lab9]$ ls
+inheritance_example.cpp  lab9  lab9.cpp  makefile  Organism.cpp  Organism.h  Organism.o  Raven.cpp  Raven.h  Raven.o  Sunflower.cpp  Sunflower.h  Sunflower.o
+[zeelp1@linux6 lab9]$ emacs Organism.cpp
+[zeelp1@linux6 lab9]$ emacs Raven.cpp
+[zeelp1@linux6 lab9]$ emacs Sunflower.cpp
+[zeelp1@linux6 lab9]$ emacs Organism.h
+[zeelp1@linux6 lab9]$ emacs Organism.cpp
+[zeelp1@linux6 lab9]$ make
+make: 'lab9' is up to date.
+[zeelp1@linux6 lab9]$ ./lab9
+Parent Class Example
+The Canis lupus familiaris is a Consumer.
+****END****
+
+Child Class Example (Raven)
+The Corvus corax is a Consumer.
+The Raven eats a Beetle with its 3.3ft. wingspan!
+****END****
+
+Child Class Example (Sunflower)
+The Sunflower blooms with Yellow petals this spring!
+The Helianthus annuus is a Producer.
+****END****
+
+[zeelp1@linux6 lab9]$ emacs Raven.h
+[zeelp1@linux6 lab9]$ emacs Raven.cpp
+[zeelp1@linux6 lab9]$ make
+make: 'lab9' is up to date.
+[zeelp1@linux6 lab9]$ emacs Sunflower.h
+
+File Edit Options Buffers Tools C++ Help                                        
+
+class Sunflower : public Organism {
+public:
+  Sunflower(); //Default constructor                                            
+  Sunflower(string, string, string);//Species, FoodChain, and petalColor        
+  void Description(); //Using m_petalColor, displays Sunflower desc to match th\
+e sample output                                                                 
+                      //Replacing parent class function                         
+  string GetPetalColor();     //Getter for m_petalColor                         
+  void SetPetalColor(string); //Setter for m_petalColor                         
+private:
+  string m_petalColor; //String holds color of the petals                       
+};
+#endif */

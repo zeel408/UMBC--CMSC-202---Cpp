@@ -1,0 +1,77 @@
+#include "Organism.h"
+
+// Default constructor
+Organism::Organism() : m_species(""), m_foodChainLevel("") {}
+
+// Parameterized constructor
+Organism::Organism(string species, string foodChainLevel)
+    : m_species(species), m_foodChainLevel(foodChainLevel) {}
+
+// Description method
+void Organism::Description() {
+    cout << "The " << m_species << " is a " << m_foodChainLevel << "." << endl;
+}
+
+// Getter for m_species
+string Organism::GetSpecies() {
+    return m_species;
+}
+
+// Getter for m_foodChainLevel
+string Organism::GetFoodChainLevel() {
+    return m_foodChainLevel;
+}
+
+// Setter for m_species
+void Organism::SetSpecies(string species) {
+    m_species = species;
+}
+
+// Setter for m_foodChainLevel
+void Organism::SetFoodChainLevel(string foodChainLevel) {
+    m_foodChainLevel = foodChainLevel;
+}
+
+
+/*[zeelp1@linux6 lab9]$ make
+g++ -Wall -c Raven.cpp
+g++ -Wall Organism.o Raven.o Sunflower.o lab9.cpp -o lab9
+[zeelp1@linux6 lab9]$ make run 
+./lab9
+Parent Class Example
+The Canis lupus familiaris is a Consumer.
+****END****
+
+Child Class Example (Raven)
+The Corvus corax is a Consumer.
+The Raven eats a Beetle with its 3.3ft. wingspan!
+****END****
+
+Child Class Example (Sunflower)
+The Sunflower blooms with Yellow petals this spring!
+The Helianthus annuus is a Producer.
+****END****
+
+[zeelp1@linux6 lab9]$ ls
+inheritance_example.cpp  lab9  lab9.cpp  makefile  Organism.cpp  Organism.h  Organism.o  Raven.cpp  Raven.h  Raven.o  Sunflower.cpp  Sunflower.h  Sunflower.o
+[zeelp1@linux6 lab9]$ emacs Organism.cpp
+[zeelp1@linux6 lab9]$ emacs Raven.cpp
+[zeelp1@linux6 lab9]$ emacs Sunflower.cpp
+[zeelp1@linux6 lab9]$ emacs Organism.h
+
+File Edit Options Buffers Tools C++ Help                                        
+class Organism {
+public:
+  Organism(); //Default constructor                                             
+  Organism(string, string); //Species and FoodChainLevel                        
+  void Description(); //Using the member variables, write a brief description   
+  string GetSpecies();            //Getter for m_species                        
+  string GetFoodChainLevel();     //Getter for m_foodChainLevel                 
+  void SetSpecies(string);        //Setter for m_species                        
+  void SetFoodChainLevel(string); //Setter for m_foodChainLevel                 
+private:
+  string m_species;        //Organism's species classification                  
+  string m_foodChainLevel; //Producer/Consumer/Decomposer                       
+};
+
+#endif //Header guard               */

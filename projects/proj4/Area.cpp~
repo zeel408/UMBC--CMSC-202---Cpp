@@ -1,0 +1,51 @@
+#include "Area.h"
+#include <iostream>
+
+Area::Area(int id, string name, string description, int north, int east, int south, int west)
+    : m_ID(id), m_name(name), m_desc(description) {
+    m_direction[0] = north;
+    m_direction[1] = east;
+    m_direction[2] = south;
+    m_direction[3] = west;
+}
+
+string Area::GetName() {
+    return m_name;
+}
+
+int Area::GetID() {
+    return m_ID;
+}
+
+string Area::GetDesc() {
+    return m_desc;
+}
+
+int Area::CheckDirection(char myDirection) {
+    switch (myDirection) {
+        case 'n':
+        case 'N':
+            return m_direction[0];
+        case 'e':
+        case 'E':
+            return m_direction[1];
+        case 's':
+        case 'S':
+            return m_direction[2];
+        case 'w':
+        case 'W':
+            return m_direction[3];
+        default:
+            return -1;
+    }
+}
+
+void Area::PrintArea() {
+    cout << m_name << endl;
+    cout << m_desc << endl;
+    cout << "Possible Exits: ";
+    if (m_direction[0] != -1) cout << "N" << endl;
+    if (m_direction[1] != -1) cout << "E" << endl;
+    if (m_direction[2] != -1) cout << "S" << endl;
+    if (m_direction[3] != -1) cout << "W" << endl;
+}

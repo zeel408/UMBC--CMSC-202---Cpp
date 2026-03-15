@@ -1,0 +1,15 @@
+#include "Shotgun.h"
+#include <cstdlib>
+#include <ctime>
+
+Shotgun::Shotgun(int damage) : Weapon(damage) {}
+
+int Shotgun::SpecialAttack() {
+    int baseDamage = (rand() % GetDamage()) + 1;
+    return baseDamage * 2;
+}
+
+
+std::string Shotgun::GetName() {
+    return "Shotgun";
+}

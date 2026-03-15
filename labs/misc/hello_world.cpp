@@ -1,0 +1,15 @@
+/*
+name: hello.cpp
+author: zeel Patel
+date: 8/29/2024
+course: CMSC 202 - section 30 
+*/
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main (){
+  cout << " Hello, world!" << endl;
+    return 0;
+}
